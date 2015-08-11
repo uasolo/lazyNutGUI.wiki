@@ -7,16 +7,16 @@ The events have the following properties:
 2. Slot: specifies the name of the input slot that will receive this stimulus event, e.g., orthographic. It must correspond to an input that has previously been defined with a define_input command of a model, e.g., 
 csiam define_input orthographic fl (vocab column_rep CSWs string_representation)
 
-3. Start condition: specifies the starting time of the event. It can make use of START, which is a keyword that refers to the start of the trial. Alternatively, it can refer to the start or end of another event, as in "prime/end".
+3. Start condition: specifies the starting time of the event. It can make use of START, which is a keyword that refers to the start of the trial (i.e., 0). Alternatively, it can refer to the start or end of another event, as in "prime/end".
  
-4. Stop Condition: specifies the end time of the event. It can make use of END, which is a keyword that refers to the end of the trial,based on end conditions (see below). Alternatively, it can refer to the start or end of another event, possibly with an integer offset (representing cycles), as in "prime/start+50" (white space should not occur).
+4. Stop Condition: specifies the end time of the event. It can make use of END, which is a keyword that refers to the end of the trial, based on end conditions (see below). Alternatively, it can refer to the start or end of another event, possibly with a positive integer offset (representing cycles), as in "prime/start+50" (white space should not occur; only "+" not "-" is valid).
 
 5. Value: is used to set the content. This content must be compatible with the slot's representation. It can be a constant (e.g., "mave") or a variable name, e.g. $label. This variable can be set via a lazyNut set command or it can correspond to a header within a dataframe that is used for stimuli.
 
 **Parameters**
-The trial object may specify some parameter keys and values (these are optional??). At present these are restricted to parameters relating to end conditions, i.e., "cap" which specifies the timeout (in cycles) and "end_condition", which must list an output (e.g., "lexical_decision"). Such outputs must have been previously defined with a define_output command of a model, e.g., csiam define_output lexical_decision lexical_decider
-These two parameters are implicitly ORed to determine when to END. Is END a boolean? Or does it get replaced by an integer corresponding to the current cycle once either of the end conditions is true?
+The trial object may specify some parameter keys and values (these are optional??). At present these are restricted to parameters relating to end conditions, i.e., "cap" which specifies the timeout (in cycles) and "end conditions", which must list an output (e.g., "lexical_decision") of the model. Such outputs must have been previously defined with a define_output command of a model, e.g., csiam define_output lexical_decision lexical_decider (which indicates that the lexical_decider observer is responsible for outputs of the type lexical_decision)
 
+The check on the cap value and the end_conditions are implicitly define the END time: when either the cap value is reached, or an end_condition is true, all ongoing events are terminated. 
 
 **Trial Editor**
 
