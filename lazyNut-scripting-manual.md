@@ -1,0 +1,1 @@
+Writing lazyNut scripts is easy (if you're James Adelman)
