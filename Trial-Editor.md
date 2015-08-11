@@ -9,7 +9,7 @@ csiam define_input orthographic fl (vocab column_rep CSWs string_representation)
 
 3. Start condition: specifies the starting time of the event. It can make use of START, which is a keyword that refers to the start of the trial. Alternatively, it can refer to the start or end of another event, as in "prime/end".
  
-4. Stop Condition: specifies the end time of the event. It can make use of END, which is a keyword that refers to the end of the trial,based on end conditions (see below). Alternatively, it can refer to the start or end of another event, possibly with an integer offset (representing cycles), as in "prime/start + 50".
+4. Stop Condition: specifies the end time of the event. It can make use of END, which is a keyword that refers to the end of the trial,based on end conditions (see below). Alternatively, it can refer to the start or end of another event, possibly with an integer offset (representing cycles), as in "prime/start+50" (white space should not occur).
 
 5. Value: is used to set the content. This content must be compatible with the slot's representation. It can be a constant (e.g., "mave") or a variable name, e.g. $label. This variable can be set via a lazyNut set command or it can correspond to a header within a dataframe that is used for stimuli.
 
