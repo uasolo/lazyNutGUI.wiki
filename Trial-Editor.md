@@ -1,6 +1,8 @@
-Trials have a name, a list of events, and some parameters. The events have the following properties:
+Trials have a name, a list of events, and some parameters. 
 
-1. Name e.g., ldt
+The events have the following properties:
+
+1. Name e.g., stimulus, mask, prime, target
 
 2. Slot: specifies the name of the input slot that will receive this stimulus event, e.g., orthographic. It must correspond to an input that has previously been defined with a define_input command of a model, e.g., 
 csiam define_input orthographic fl (vocab column_rep CSWs string_representation)
